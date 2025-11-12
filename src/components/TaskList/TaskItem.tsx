@@ -4,11 +4,13 @@ export interface TaskItemProps {
   task: Task;
   onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
   onDelete: (taskId: string) => void;
+  theme:'light'|'dark'
 }
 
-function TaskItem({ task, onStatusChange, onDelete }: TaskItemProps) {
+function TaskItem({ task, onStatusChange, onDelete,theme }: TaskItemProps) {
   return (
-    <div className="p-5 m-4 bg-gray-100 border-2 border-black-800 rounded-lg w-lg">
+    <div className={`p-5 m-4 bg-gray-100 border-2 border-black-800 rounded-lg w-lg
+     ${theme === "dark" ? "bg-gray-700 text-white" : "bg-white text-black"}`}>
       <div>{task.title}
       <div className="flex justify-self-end ">
         <select

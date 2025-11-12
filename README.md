@@ -1,75 +1,93 @@
-# React + TypeScript + Vite
+# Task Manager Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**React + TypeScript + Tailwind CSS** 
+project for managing tasks efficiently — add, search, sort, and manage tasks with light/dark mode support.
 
-Currently, two official plugins are available:
+##  Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+*Add, edit, and delete tasks  
+*Filter tasks using search  
+*Sort tasks by due date  
+*Toggle between Light and Dark themes  
+*Input validation  
+*LocalStorage data persistence  
 
-## React Compiler
+## Components
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### **1. Dashboard**
 
-Note: This will impact Vite dev & build performances.
+Main container managing:
+- Task state
+- Theme state (light/dark)
+- `TaskList`
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Usage:
+Toggle theme:
+<div className={settings.theme === 'dark' ? 'dark-mode' : 'light-mode'}>
+  <button onClick={updateTheme}>Toggle Mode</button>
+  <TaskList ... />
+</div>
+2. TaskList
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Handles:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Task display, Searching, Sorting by due date
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+const filteredTask = tasks.filter(task =>
+  task.title.toLowerCase().includes(search) ||
+  task.description.toLowerCase().includes(search)
+);
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+const handleSort = () => {
+  const sorted = sortByDueDate(tasks);
+  setSortedTask(sorted);
+};
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. TaskForm
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+
+Handles input and form validation before adding new tasks.
+
+if (!validateTask(formData)) {
+  alert("Please fill all required fields.");
+  return;
+}
+addTask(formData);
+Fields include:
+
+id, title, description
+
+status, priority, dueDate
+
+4. TaskItem
+
+Displays individual task details and includes:
+
+Status update dropdown
+
+Delete button
+
+**Utility Functions
+
+
+sortByDueDate
+Sorts tasks based on due date.
+
+export const sortByDueDate = (tasks: Task[]): Task[] => {
+  return [...tasks].sort(
+    (a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()
+  );
+};
+
+validateTask
+Ensures all required fields are filled before adding a new task.
+
+export const validateTask = (task: Task) => {
+  if (!task.id || !task.title || !task.description) return false;
+  return true;
+};
+
+** Styling
+Implemented with Tailwind CSS and theme toggling using simple conditional classes.
+

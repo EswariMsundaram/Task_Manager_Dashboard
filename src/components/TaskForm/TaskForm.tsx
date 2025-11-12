@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-
+import {validateTask} from "/Users/eswar/Desktop/2025-rtt-54/mod9/task-manager-dashboard/src/utils/taskUtils.ts";
 export type TaskStatus = "pending" | "in-progress" | "completed";
 export type TaskPriority = "low" | "medium" | "high";
 
@@ -9,7 +9,7 @@ export interface formTasks {
   description: string;
   status: TaskStatus;
   priority: TaskPriority;
-  dueDate:string;
+  dueDate: string;
 }
 
 export interface TaskFormProps {
@@ -17,16 +17,17 @@ export interface TaskFormProps {
 }
 
 function TaskForm({ addTask }: TaskFormProps) {
+
+
   const [formData, setFormData] = useState<formTasks>({
     id: "",
     title: "",
     description: "",
     status: "pending",
     priority: "low",
-    dueDate:"",
+    dueDate: "",
   });
 
-  
   const handleChange = (
     event: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
@@ -41,6 +42,11 @@ function TaskForm({ addTask }: TaskFormProps) {
 
   const submitForm = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if(!validateTask(formData)){
+      alert('Please fill in all fields (id,title,description');
+      return;
+    }
     addTask(formData);
     console.log("Form Data", formData);
 
@@ -50,18 +56,20 @@ function TaskForm({ addTask }: TaskFormProps) {
       description: "",
       status: "pending",
       priority: "low",
-      dueDate:""
+      dueDate: "",
     });
   };
 
   return (
-    <form onSubmit={submitForm} className="border border-gray-900 p-8 pb-12 text-base/7 font-semibold text-gray-900 m-4">
+    <form
+      onSubmit={submitForm}
+      className="border border-gray-900 p-8 pb-12 text-base/7 font-semibold text-gray-900 m-4"
+    >
       <div>
-       
-     
         <label>Id:</label>
-      
-        <input className="block min-w-0 grow bg-white py-1.5 pr-3 pl-1 text-base text-gray-900 placeholder:text-gray-400 outline-1 -outline-offset-1  
+
+        <input
+          className="block min-w-0 grow bg-white py-1.5 pr-3 pl-1 text-base text-gray-900 placeholder:text-gray-400 outline-1 -outline-offset-1  
           outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
           type="text"
           name="id"
@@ -71,7 +79,8 @@ function TaskForm({ addTask }: TaskFormProps) {
       </div>
       <div>
         <label>Title:</label>
-        <input className="block min-w-0 grow bg-white py-1.5 pr-3 pl-1 text-base text-gray-900 placeholder:text-gray-400 outline-1 -outline-offset-1  
+        <input
+          className="block min-w-0 grow bg-white py-1.5 pr-3 pl-1 text-base text-gray-900 placeholder:text-gray-400 outline-1 -outline-offset-1  
           outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
           type="text"
           name="title"
@@ -81,7 +90,8 @@ function TaskForm({ addTask }: TaskFormProps) {
       </div>
       <div>
         <label>Description:</label>
-        <textarea className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 
+        <textarea
+          className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 
         outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
           name="description"
           value={formData.description}
@@ -90,8 +100,13 @@ function TaskForm({ addTask }: TaskFormProps) {
       </div>
       <div>
         <label htmlFor="status">Choose Status</label>
-        <select className="outline-1 -outline-offset-1 
-        outline-gray-300 m-2" name="status" value={formData.status} onChange={handleChange}>
+        <select
+          className="outline-1 -outline-offset-1 
+        outline-gray-300 m-2"
+          name="status"
+          value={formData.status}
+          onChange={handleChange}
+        >
           <option value="pending">Pending</option>
           <option value="in-progress">In-Progress</option>
           <option value="completed">Completed</option>
@@ -100,7 +115,8 @@ function TaskForm({ addTask }: TaskFormProps) {
 
       <div>
         <label htmlFor="priority">Choose Status</label>
-        <select className="outline-1 -outline-offset-1 
+        <select
+          className="outline-1 -outline-offset-1 
         outline-gray-300 m-2"
           name="priority"
           value={formData.priority}
@@ -114,17 +130,24 @@ function TaskForm({ addTask }: TaskFormProps) {
 
       <div>
         <label htmlFor="dueDate">Due Date</label>
-        <input className="outline-1 -outline-offset-1 
-        outline-gray-300 m-2" name="dueDate" type="date" value={formData.dueDate} onChange={handleChange} placeholder="Choose due date.."></input>
+        <input
+          className="outline-1 -outline-offset-1 
+        outline-gray-300 m-2"
+          name="dueDate"
+          type="date"
+          value={formData.dueDate}
+          onChange={handleChange}
+          placeholder="Choose due date.."
+        ></input>
       </div>
 
-      <button type="submit" className="bg-blue-500 text-white px-2 py-1 rounded">
-      Add Task
+      <button
+        type="submit"
+        className="bg-blue-500 text-white px-2 py-1 rounded"
+      >
+        Add Task
       </button>
     </form>
   );
 }
 export default TaskForm;
-
-
-
